@@ -60,7 +60,7 @@ class _DashboardTabState extends State<DashboardTab> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: AppColors.backgroundGradient,
       ),
       child: SafeArea(
@@ -135,7 +135,7 @@ class _DashboardTabState extends State<DashboardTab> {
             ],
           ),
           child: Center(
-            child: Text(_emoji, style: const TextStyle(fontSize: 28)),
+            child: Text(_emoji, style: TextStyle(fontSize: 28)),
           ),
         ),
         const SizedBox(width: 14),
@@ -170,7 +170,7 @@ class _DashboardTabState extends State<DashboardTab> {
           ),
           child: Stack(
             children: [
-              const Center(
+              Center(
                 child: Icon(
                   Icons.notifications_outlined,
                   color: AppColors.textSecondary,
@@ -183,7 +183,7 @@ class _DashboardTabState extends State<DashboardTab> {
                 child: Container(
                   width: 8,
                   height: 8,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.accent,
                     shape: BoxShape.circle,
                   ),
@@ -331,11 +331,11 @@ class _DashboardTabState extends State<DashboardTab> {
                   child: Container(
                     width: 14,
                     height: 14,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.success,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.check,
                       size: 10,
                       color: Colors.white,
@@ -472,7 +472,7 @@ class _DashboardTabState extends State<DashboardTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 32)),
+          Text(emoji, style: TextStyle(fontSize: 32)),
           const SizedBox(height: 12),
           Text(
             title,
@@ -545,18 +545,18 @@ class _DashboardTabState extends State<DashboardTab> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(guide['emoji'] as String, style: const TextStyle(fontSize: 28)),
+                        Text(guide['emoji'] as String, style: TextStyle(fontSize: 28)),
                         if (locked)
                           Container(
                             width: 28, height: 28,
                             decoration: BoxDecoration(color: AppColors.warmOrange.withOpacity(0.15), borderRadius: BorderRadius.circular(8)),
-                            child: const Icon(Icons.lock_rounded, size: 14, color: AppColors.warmOrange),
+                            child: Icon(Icons.lock_rounded, size: 14, color: AppColors.warmOrange),
                           )
                         else
                           Container(
                             width: 28, height: 28,
                             decoration: BoxDecoration(color: AppColors.success.withOpacity(0.15), borderRadius: BorderRadius.circular(8)),
-                            child: const Icon(Icons.play_arrow_rounded, size: 16, color: AppColors.success),
+                            child: Icon(Icons.play_arrow_rounded, size: 16, color: AppColors.success),
                           ),
                       ],
                     ),
@@ -586,7 +586,7 @@ class _DashboardTabState extends State<DashboardTab> {
                 Container(
                   width: 40, height: 40,
                   decoration: BoxDecoration(gradient: AppColors.warmGradient, borderRadius: BorderRadius.circular(12)),
-                  child: const Icon(Icons.star_rounded, color: Colors.white, size: 22),
+                  child: Icon(Icons.star_rounded, color: Colors.white, size: 22),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -595,7 +595,7 @@ class _DashboardTabState extends State<DashboardTab> {
                     Text('Αποκτά πρόσβαση σε 30+ εξειδικευμένες ενότητες', style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted)),
                   ]),
                 ),
-                const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.warmOrange),
+                Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.warmOrange),
               ],
             ),
           ),
@@ -647,7 +647,7 @@ class _DashboardTabState extends State<DashboardTab> {
                   Container(
                     width: 48, height: 48,
                     decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), borderRadius: BorderRadius.circular(14)),
-                    child: const Center(child: Text('👑', style: TextStyle(fontSize: 26))),
+                    child: Center(child: Text('👑', style: TextStyle(fontSize: 26))),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -729,7 +729,7 @@ class _DashboardTabState extends State<DashboardTab> {
                     gradient: LinearGradient(colors: [color.withOpacity(0.2), color.withOpacity(0.1)]),
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: Center(child: Text(coach['emoji'] as String, style: const TextStyle(fontSize: 28))),
+                  child: Center(child: Text(coach['emoji'] as String, style: TextStyle(fontSize: 28))),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -740,14 +740,14 @@ class _DashboardTabState extends State<DashboardTab> {
                       if (available)
                         Container(
                           width: 8, height: 8,
-                          decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
+                          decoration: BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
                         ),
                     ]),
                     const SizedBox(height: 2),
                     Text(coach['specialty'] as String, style: GoogleFonts.inter(fontSize: 13, color: color, fontWeight: FontWeight.w500)),
                     const SizedBox(height: 4),
                     Row(children: [
-                      const Icon(Icons.star_rounded, size: 14, color: AppColors.warmYellow),
+                      Icon(Icons.star_rounded, size: 14, color: AppColors.warmYellow),
                       const SizedBox(width: 3),
                       Text(coach['rating'] as String, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
                       const SizedBox(width: 10),
@@ -818,7 +818,7 @@ class _DashboardTabState extends State<DashboardTab> {
                 children: [
                   Text(
                     tip['emoji']!,
-                    style: const TextStyle(fontSize: 28),
+                    style: TextStyle(fontSize: 28),
                   ),
                   const SizedBox(width: 14),
                   Expanded(

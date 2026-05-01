@@ -176,7 +176,7 @@ class AppTheme {
           borderSide: BorderSide(color: AppColors.primary, width: AppColors.isMinimalTheme ? 1.5 : 2),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        hintStyle: const TextStyle(color: AppColors.textMuted),
+        hintStyle: TextStyle(color: AppColors.textMuted),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: AppColors.surface,
@@ -184,7 +184,7 @@ class AppTheme {
         unselectedItemColor: AppColors.textMuted,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
-        selectedLabelStyle: AppColors.isMinimalTheme ? const TextStyle(fontWeight: FontWeight.w600) : null,
+        selectedLabelStyle: AppColors.isMinimalTheme ? TextStyle(fontWeight: FontWeight.w600) : null,
       ),
     );
   }

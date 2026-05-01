@@ -46,7 +46,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
+        decoration: BoxDecoration(gradient: AppColors.backgroundGradient),
         child: SafeArea(
           child: _isDone ? _buildSuccess() : _buildSubscriptionView(),
         ),
@@ -66,7 +66,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               child: Container(
                 width: 40, height: 40,
                 decoration: BoxDecoration(color: AppColors.surfaceLight, borderRadius: BorderRadius.circular(12)),
-                child: const Icon(Icons.close, size: 18, color: AppColors.textSecondary),
+                child: Icon(Icons.close, size: 18, color: AppColors.textSecondary),
               ),
             ),
             const Spacer(),
@@ -105,10 +105,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     children: _features.map((f) => Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Row(children: [
-                        Text(f['emoji']!, style: const TextStyle(fontSize: 20)),
+                        Text(f['emoji']!, style: TextStyle(fontSize: 20)),
                         const SizedBox(width: 14),
                         Expanded(child: Text(f['text']!, style: GoogleFonts.inter(fontSize: 14, color: AppColors.textSecondary, fontWeight: FontWeight.w500))),
-                        const Icon(Icons.check_circle, size: 18, color: AppColors.success),
+                        Icon(Icons.check_circle, size: 18, color: AppColors.success),
                       ]),
                     )).toList(),
                   ),
@@ -253,7 +253,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 shape: BoxShape.circle,
                 boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(0.4), blurRadius: 30)],
               ),
-              child: const Center(child: Text('👑', style: TextStyle(fontSize: 60))),
+              child: Center(child: Text('👑', style: TextStyle(fontSize: 60))),
             ),
             const SizedBox(height: 32),
             Text('Καλώς ήρθες στο Pro!', style: GoogleFonts.outfit(fontSize: 30, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),

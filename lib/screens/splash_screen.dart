@@ -71,7 +71,7 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
               Color(0xFF0F0A1A),
@@ -159,7 +159,7 @@ class _SplashScreenState extends State<SplashScreen>
                                   end: Alignment.bottomRight,
                                 ),
                               ),
-                              child: const Center(
+                              child: Center(
                                 child: Text(
                                   '🌱',
                                   style: TextStyle(fontSize: 60),
@@ -230,7 +230,7 @@ class _SplashScreenState extends State<SplashScreen>
                       children: [
                         Text(
                           '💜',
-                          style: const TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: 12),
                         ),
                         const SizedBox(width: 6),
                         Text(

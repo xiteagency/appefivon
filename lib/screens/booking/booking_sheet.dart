@@ -58,7 +58,7 @@ class _BookingSheetState extends State<BookingSheet> {
       minChildSize: 0.5,
       builder: (ctx, scrollController) {
         return Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
           ),
@@ -208,7 +208,7 @@ class _BookingSheetState extends State<BookingSheet> {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.1), borderRadius: BorderRadius.circular(14)),
           child: Row(children: [
-            const Icon(Icons.calendar_today, size: 18, color: AppColors.primary),
+            Icon(Icons.calendar_today, size: 18, color: AppColors.primary),
             const SizedBox(width: 10),
             Text(DateFormat('EEEE, d MMMM yyyy').format(_selectedDate),
               style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.primary)),
@@ -317,7 +317,7 @@ class _BookingSheetState extends State<BookingSheet> {
             color: AppColors.success.withOpacity(0.15),
             shape: BoxShape.circle,
           ),
-          child: const Center(child: Text('✅', style: TextStyle(fontSize: 50))),
+          child: Center(child: Text('✅', style: TextStyle(fontSize: 50))),
         ),
         const SizedBox(height: 24),
         Text('Η κράτηση ολοκληρώθηκε!', style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
@@ -375,7 +375,7 @@ class _BookingSheetState extends State<BookingSheet> {
         Container(
           width: 50, height: 50,
           decoration: BoxDecoration(gradient: LinearGradient(colors: [color.withOpacity(0.2), color.withOpacity(0.1)]), borderRadius: BorderRadius.circular(14)),
-          child: Center(child: Text(widget.coach['emoji'] as String, style: const TextStyle(fontSize: 26))),
+          child: Center(child: Text(widget.coach['emoji'] as String, style: TextStyle(fontSize: 26))),
         ),
         const SizedBox(width: 14),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -383,7 +383,7 @@ class _BookingSheetState extends State<BookingSheet> {
           Text(widget.coach['specialty'] as String, style: GoogleFonts.inter(fontSize: 13, color: color, fontWeight: FontWeight.w500)),
         ])),
         Row(children: [
-          const Icon(Icons.star_rounded, size: 16, color: AppColors.warmYellow),
+          Icon(Icons.star_rounded, size: 16, color: AppColors.warmYellow),
           const SizedBox(width: 3),
           Text(widget.coach['rating'] as String, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
         ]),

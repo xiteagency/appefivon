@@ -77,7 +77,7 @@ class _CheckInTabState extends State<CheckInTab>
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: AppColors.backgroundGradient,
       ),
       child: SafeArea(
@@ -134,7 +134,7 @@ class _CheckInTabState extends State<CheckInTab>
               value: (_currentStep + 1) / 4,
               backgroundColor: AppColors.surfaceLight,
               valueColor:
-                  const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                  AlwaysStoppedAnimation<Color>(AppColors.primary),
               minHeight: 6,
             ),
           ),
@@ -437,7 +437,7 @@ class _CheckInTabState extends State<CheckInTab>
                     children: [
                       Text(
                         feeling['emoji']!,
-                        style: const TextStyle(fontSize: 20),
+                        style: TextStyle(fontSize: 20),
                       ),
                       const SizedBox(width: 8),
                       Text(
@@ -523,7 +523,7 @@ class _CheckInTabState extends State<CheckInTab>
                   children: [
                     Text(
                       item['emoji'] as String,
-                      style: const TextStyle(fontSize: 28),
+                      style: TextStyle(fontSize: 28),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -555,7 +555,7 @@ class _CheckInTabState extends State<CheckInTab>
                         ),
                       ),
                       child: isChecked
-                          ? const Icon(
+                          ? Icon(
                               Icons.check,
                               size: 18,
                               color: Colors.white,

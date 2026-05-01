@@ -118,7 +118,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: AppColors.backgroundGradient,
         ),
         child: SafeArea(
@@ -139,7 +139,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                             color: AppColors.surfaceLight,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.arrow_back_ios_new,
                             size: 16,
                             color: AppColors.textSecondary,
@@ -420,7 +420,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     children: [
                       Text(
                         interest['emoji']!,
-                        style: const TextStyle(fontSize: 20),
+                        style: TextStyle(fontSize: 20),
                       ),
                       const SizedBox(width: 8),
                       Text(
@@ -565,7 +565,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   children: [
                     Text(
                       goal['emoji']!,
-                      style: const TextStyle(fontSize: 24),
+                      style: TextStyle(fontSize: 24),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -590,7 +590,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                           color: Colors.white.withOpacity(0.2),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.check,
                           size: 16,
                           color: Colors.white,

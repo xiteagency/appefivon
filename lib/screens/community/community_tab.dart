@@ -112,7 +112,7 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
+      decoration: BoxDecoration(gradient: AppColors.backgroundGradient),
       child: SafeArea(
         child: Column(children: [
           Padding(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -150,7 +150,7 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
         child: Container(width: 56, height: 56,
           decoration: BoxDecoration(gradient: AppColors.primaryGradient, shape: BoxShape.circle,
             boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(0.4), blurRadius: 16, offset: const Offset(0, 4))]),
-          child: const Icon(Icons.edit_rounded, color: Colors.white)),
+          child: Icon(Icons.edit_rounded, color: Colors.white)),
       )),
     ]);
   }
@@ -162,7 +162,7 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Container(width: 40, height: 40, decoration: BoxDecoration(gradient: AppColors.coolGradient, borderRadius: BorderRadius.circular(12)),
-            child: Center(child: Text(post['emoji'] as String, style: const TextStyle(fontSize: 20)))),
+            child: Center(child: Text(post['emoji'] as String, style: TextStyle(fontSize: 20)))),
           const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(post['author'] as String, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
@@ -186,12 +186,12 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
           ),
           const SizedBox(width: 20),
           Row(children: [
-            const Icon(Icons.chat_bubble_outline, size: 18, color: AppColors.textMuted),
+            Icon(Icons.chat_bubble_outline, size: 18, color: AppColors.textMuted),
             const SizedBox(width: 4),
             Text('${post['comments']}', style: GoogleFonts.inter(fontSize: 13, color: AppColors.textMuted)),
           ]),
           const Spacer(),
-          const Icon(Icons.share_outlined, size: 18, color: AppColors.textMuted),
+          Icon(Icons.share_outlined, size: 18, color: AppColors.textMuted),
         ]),
       ]),
     );
@@ -206,7 +206,7 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(color: AppColors.surfaceCard.withOpacity(0.5), borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
-          Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle)),
+          Container(width: 8, height: 8, decoration: BoxDecoration(color: AppColors.success, shape: BoxShape.circle)),
           const SizedBox(width: 8),
           Text('12 online', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.success)),
           const SizedBox(width: 14),
@@ -215,7 +215,7 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
               padding: const EdgeInsets.only(right: 6),
               child: Container(width: 28, height: 28,
                 decoration: BoxDecoration(color: AppColors.surfaceLight, borderRadius: BorderRadius.circular(8)),
-                child: Center(child: Text(e, style: const TextStyle(fontSize: 14)))),
+                child: Center(child: Text(e, style: TextStyle(fontSize: 14)))),
             )).toList(),
           ))),
         ]),
@@ -267,7 +267,7 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
               child: Container(width: 44, height: 44,
                 decoration: BoxDecoration(gradient: AppColors.primaryGradient, shape: BoxShape.circle,
                   boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(0.3), blurRadius: 8)]),
-                child: const Icon(Icons.send_rounded, color: Colors.white, size: 20)),
+                child: Icon(Icons.send_rounded, color: Colors.white, size: 20)),
             ),
           ]),
         ),
@@ -285,7 +285,7 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
           if (!isMe) ...[
             Container(width: 34, height: 34,
               decoration: BoxDecoration(color: AppColors.surfaceCard, borderRadius: BorderRadius.circular(10)),
-              child: Center(child: Text(msg['emoji'] as String, style: const TextStyle(fontSize: 16)))),
+              child: Center(child: Text(msg['emoji'] as String, style: TextStyle(fontSize: 16)))),
             const SizedBox(width: 8),
           ],
           Flexible(
@@ -328,7 +328,7 @@ class _CommunityTabState extends State<CommunityTab> with SingleTickerProviderSt
       child: Row(children: [
         Container(width: 34, height: 34,
           decoration: BoxDecoration(color: AppColors.surfaceCard, borderRadius: BorderRadius.circular(10)),
-          child: const Center(child: Text('💬', style: TextStyle(fontSize: 16)))),
+          child: Center(child: Text('💬', style: TextStyle(fontSize: 16)))),
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

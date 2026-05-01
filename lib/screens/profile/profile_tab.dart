@@ -36,7 +36,7 @@ class _ProfileTabState extends State<ProfileTab> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
+      decoration: BoxDecoration(gradient: AppColors.backgroundGradient),
       child: SafeArea(
         child: ListView(padding: const EdgeInsets.all(20), children: [
           const SizedBox(height: 10),
@@ -63,7 +63,7 @@ class _ProfileTabState extends State<ProfileTab> {
         Container(width: 80, height: 80,
           decoration: BoxDecoration(gradient: AppColors.primaryGradient, shape: BoxShape.circle,
             boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(0.4), blurRadius: 20)]),
-          child: Center(child: Text(_emoji, style: const TextStyle(fontSize: 40)))),
+          child: Center(child: Text(_emoji, style: TextStyle(fontSize: 40)))),
         const SizedBox(height: 14),
         Text(_nickname, style: GoogleFonts.outfit(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         const SizedBox(height: 4),
@@ -95,7 +95,7 @@ class _ProfileTabState extends State<ProfileTab> {
       padding: const EdgeInsets.all(16),
       decoration: AppDecorations.glassCard,
       child: Column(children: [
-        Text(emoji, style: const TextStyle(fontSize: 24)),
+        Text(emoji, style: TextStyle(fontSize: 24)),
         const SizedBox(height: 8),
         Text(value, style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         Text(label, style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted)),
@@ -168,7 +168,7 @@ class _ProfileTabState extends State<ProfileTab> {
               color: (a['unlocked'] as bool) ? AppColors.textPrimary : AppColors.textMuted)),
             Text(a['desc'] as String, style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted)),
           ])),
-          if (a['unlocked'] as bool) const Icon(Icons.check_circle, color: AppColors.warmYellow, size: 22)
+          if (a['unlocked'] as bool) Icon(Icons.check_circle, color: AppColors.warmYellow, size: 22)
           else Icon(Icons.lock_outline, color: AppColors.textMuted.withOpacity(0.5), size: 20),
         ]),
       )),
@@ -244,7 +244,7 @@ class _ProfileTabState extends State<ProfileTab> {
           child: Icon(icon, color: color, size: 20)),
         const SizedBox(width: 14),
         Expanded(child: Text(label, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.textSecondary))),
-        const Icon(Icons.chevron_right, color: AppColors.textMuted, size: 20),
+        Icon(Icons.chevron_right, color: AppColors.textMuted, size: 20),
       ]),
     );
   }

@@ -22,7 +22,7 @@ class _GoalsTabState extends State<GoalsTab> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
+      decoration: BoxDecoration(gradient: AppColors.backgroundGradient),
       child: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
@@ -34,7 +34,7 @@ class _GoalsTabState extends State<GoalsTab> {
                 GestureDetector(
                   onTap: _showAddGoalSheet,
                   child: Container(width: 44, height: 44, decoration: BoxDecoration(gradient: AppColors.primaryGradient, borderRadius: BorderRadius.circular(14)),
-                    child: const Icon(Icons.add, color: Colors.white)),
+                    child: Icon(Icons.add, color: Colors.white)),
                 ),
               ],
             ),
@@ -80,7 +80,7 @@ class _GoalsTabState extends State<GoalsTab> {
                 const SizedBox(height: 8),
                 Container(width: 36, height: 36,
                   decoration: BoxDecoration(gradient: isToday ? AppColors.primaryGradient : null, color: done ? AppColors.success.withOpacity(0.15) : (!isToday ? AppColors.surfaceLight : null), borderRadius: BorderRadius.circular(10)),
-                  child: Center(child: done ? const Icon(Icons.check, size: 16, color: AppColors.success) : isToday ? const Text('💪', style: TextStyle(fontSize: 16)) : null)),
+                  child: Center(child: done ? Icon(Icons.check, size: 16, color: AppColors.success) : isToday ? const Text('💪', style: TextStyle(fontSize: 16)) : null)),
               ]);
             }),
           ),
@@ -98,7 +98,7 @@ class _GoalsTabState extends State<GoalsTab> {
       child: Column(children: [
         Row(children: [
           Container(width: 48, height: 48, decoration: BoxDecoration(color: color.withOpacity(0.15), borderRadius: BorderRadius.circular(14)),
-            child: Center(child: Text(goal['emoji'] as String, style: const TextStyle(fontSize: 24)))),
+            child: Center(child: Text(goal['emoji'] as String, style: TextStyle(fontSize: 24)))),
           const SizedBox(width: 14),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(goal['title'] as String, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
@@ -114,9 +114,9 @@ class _GoalsTabState extends State<GoalsTab> {
             ? GestureDetector(
                 onTap: () => setState(() { goal['isToday'] = false; goal['progress'] = ((goal['progress'] as double) + 0.15).clamp(0.0, 1.0); goal['streak'] = (goal['streak'] as int) + 1; }),
                 child: Container(width: 40, height: 40, decoration: BoxDecoration(gradient: LinearGradient(colors: [color, color.withOpacity(0.7)]), borderRadius: BorderRadius.circular(12)),
-                  child: const Icon(Icons.check, color: Colors.white, size: 20)))
+                  child: Icon(Icons.check, color: Colors.white, size: 20)))
             : Container(width: 40, height: 40, decoration: BoxDecoration(color: AppColors.success.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
-                child: const Icon(Icons.check_circle, color: AppColors.success, size: 22)),
+                child: Icon(Icons.check_circle, color: AppColors.success, size: 22)),
         ]),
         const SizedBox(height: 14),
         LinearPercentIndicator(lineHeight: 8, percent: goal['progress'] as double, backgroundColor: AppColors.surfaceLight, progressColor: color, barRadius: const Radius.circular(10), padding: EdgeInsets.zero, animation: true, animationDuration: 800),
@@ -138,7 +138,7 @@ class _GoalsTabState extends State<GoalsTab> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(color: AppColors.surfaceLight.withOpacity(0.5), borderRadius: BorderRadius.circular(16)),
         child: Row(children: [
-          Text(s['emoji']!, style: const TextStyle(fontSize: 24)),
+          Text(s['emoji']!, style: TextStyle(fontSize: 24)),
           const SizedBox(width: 14),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(s['title']!, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),

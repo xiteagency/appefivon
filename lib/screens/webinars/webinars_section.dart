@@ -194,7 +194,7 @@ class _WebinarsCalendarSectionState extends State<WebinarsCalendarSection> {
             Container(
               width: 44, height: 44,
               decoration: BoxDecoration(color: color.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-              child: Center(child: Text(w['emoji'] as String, style: const TextStyle(fontSize: 22))),
+              child: Center(child: Text(w['emoji'] as String, style: TextStyle(fontSize: 22))),
             ),
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -253,8 +253,8 @@ class _WebinarsCalendarSectionState extends State<WebinarsCalendarSection> {
                   boxShadow: !registered ? [BoxShadow(color: color.withOpacity(0.3), blurRadius: 8)] : [],
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  if (registered) const Icon(Icons.check_circle, size: 16, color: AppColors.success)
-                  else const Icon(Icons.add, size: 16, color: Colors.white),
+                  if (registered) Icon(Icons.check_circle, size: 16, color: AppColors.success)
+                  else Icon(Icons.add, size: 16, color: Colors.white),
                   const SizedBox(width: 4),
                   Text(
                     registered ? 'Εγγραφή ✓' : 'Εγγραφή',

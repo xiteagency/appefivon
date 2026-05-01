@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_decorations.dart';
+import '../../main.dart'; // For themeNotifier
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key});
@@ -175,30 +176,76 @@ class _ProfileTabState extends State<ProfileTab> {
   }
 
   Widget _buildSettings() {
-    final items = [
-      {'icon': Icons.palette_outlined, 'label': 'Εμφάνιση', 'color': AppColors.primary},
-      {'icon': Icons.notifications_outlined, 'label': 'Ειδοποιήσεις', 'color': AppColors.accent},
-      {'icon': Icons.shield_outlined, 'label': 'Απόρρητο', 'color': AppColors.teal},
-      {'icon': Icons.school_outlined, 'label': 'Coaching', 'color': AppColors.warmOrange},
-      {'icon': Icons.help_outline, 'label': 'Βοήθεια', 'color': AppColors.info},
-      {'icon': Icons.info_outline, 'label': 'Σχετικά', 'color': AppColors.textMuted},
-    ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text('Ρυθμίσεις', style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
       const SizedBox(height: 14),
-      ...items.map((item) => Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.all(14),
-        decoration: AppDecorations.glassCard,
-        child: Row(children: [
-          Container(width: 40, height: 40,
-            decoration: BoxDecoration(color: (item['color'] as Color).withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-            child: Icon(item['icon'] as IconData, color: item['color'] as Color, size: 20)),
-          const SizedBox(width: 14),
-          Expanded(child: Text(item['label'] as String, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.textSecondary))),
-          const Icon(Icons.chevron_right, color: AppColors.textMuted, size: 20),
-        ]),
-      )),
+      
+      // Theme Toggle
+      GestureDetector(
+        onTap: () async {
+          final prefs = await SharedPreferences.getInstance();
+          final isMinimal = !AppColors.isMinimalTheme;
+          await prefs.setBool('is_minimal_theme', isMinimal);
+          
+          if (isMinimal) {
+            AppColors.setMinimalTheme();
+          } else {
+            AppColors.setDarkTheme();
+          }
+          themeNotifier.value = isMinimal;
+        },
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.all(14),
+          decoration: AppDecorations.glassCard,
+          child: Row(children: [
+            Container(width: 40, height: 40,
+              decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
+              child: Icon(AppColors.isMinimalTheme ? Icons.dark_mode_outlined : Icons.light_mode_outlined, color: AppColors.primary, size: 20)),
+            const SizedBox(width: 14),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Εμφάνιση', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
+              Text(AppColors.isMinimalTheme ? 'Minimal Λευκό (Ενεργό)' : 'Σκοτεινό (Ενεργό)', style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted)),
+            ])),
+            Switch(
+              value: AppColors.isMinimalTheme,
+              onChanged: (val) async {
+                final prefs = await SharedPreferences.getInstance();
+                await prefs.setBool('is_minimal_theme', val);
+                if (val) {
+                  AppColors.setMinimalTheme();
+                } else {
+                  AppColors.setDarkTheme();
+                }
+                themeNotifier.value = val;
+              },
+              activeColor: AppColors.primary,
+            ),
+          ]),
+        ),
+      ),
+
+      // Other items
+      _buildSettingRow(Icons.notifications_outlined, 'Ειδοποιήσεις', AppColors.accent),
+      _buildSettingRow(Icons.shield_outlined, 'Απόρρητο', AppColors.teal),
+      _buildSettingRow(Icons.school_outlined, 'Coaching', AppColors.warmOrange),
+      _buildSettingRow(Icons.help_outline, 'Βοήθεια', AppColors.info),
     ]);
+  }
+
+  Widget _buildSettingRow(IconData icon, String label, Color color) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(14),
+      decoration: AppDecorations.glassCard,
+      child: Row(children: [
+        Container(width: 40, height: 40,
+          decoration: BoxDecoration(color: color.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
+          child: Icon(icon, color: color, size: 20)),
+        const SizedBox(width: 14),
+        Expanded(child: Text(label, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.textSecondary))),
+        const Icon(Icons.chevron_right, color: AppColors.textMuted, size: 20),
+      ]),
+    );
   }
 }
